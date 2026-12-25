@@ -413,6 +413,7 @@ button {
   outline-offset: 2px;
 }
 
+.projects-menu-trigger[aria-expanded="true"] + .projects-menu-panel,
 .projects-menu:hover .projects-menu-panel,
 .projects-menu:focus-within .projects-menu-panel {
   opacity: 1;

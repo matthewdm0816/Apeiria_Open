@@ -379,12 +379,20 @@ const setProjectsMenuExpanded = (expanded) => {
 };
 
 if (projectsMenu && projectsMenuTrigger) {
-  projectsMenu.addEventListener("pointerenter", () => {
+  let pinned = false;
+  const dismiss = () => {
+    pinned = false;
+    projectsMenu.classList.add("is-dismissed");
+    setProjectsMenuExpanded(false);
+  };
+  projectsMenu.addEventListener("pointerenter", (event) => {
+    if (event.pointerType !== "mouse") return;
     projectsMenu.classList.remove("is-dismissed");
     setProjectsMenuExpanded(true);
   });
 
-  projectsMenu.addEventListener("pointerleave", () => {
+  projectsMenu.addEventListener("pointerleave", (event) => {
+    if (event.pointerType !== "mouse" || pinned || projectsMenu.contains(document.activeElement)) return;
     projectsMenu.classList.remove("is-dismissed");
     setProjectsMenuExpanded(false);
   });
@@ -397,21 +405,25 @@ if (projectsMenu && projectsMenuTrigger) {
 
   projectsMenu.addEventListener("focusout", (event) => {
     if (!projectsMenu.contains(event.relatedTarget)) {
-      projectsMenu.classList.remove("is-dismissed");
-      setProjectsMenuExpanded(false);
+      dismiss();
     }
   });
 
   projectsMenuTrigger.addEventListener("click", () => {
-    projectsMenu.classList.add("is-dismissed");
-    setProjectsMenuExpanded(false);
+    if (pinned) return dismiss();
+    pinned = true;
+    projectsMenu.classList.remove("is-dismissed");
+    setProjectsMenuExpanded(true);
+  });
+
+  document.addEventListener("pointerdown", (event) => {
+    if (pinned && !projectsMenu.contains(event.target)) dismiss();
   });
 
   projectsMenu.addEventListener("keydown", (event) => {
     if (event.key !== "Escape") return;
 
-    projectsMenu.classList.add("is-dismissed");
-    setProjectsMenuExpanded(false);
+    dismiss();
     projectsMenuTrigger.focus();
   });
 }
