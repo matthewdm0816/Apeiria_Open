@@ -94,6 +94,49 @@ def candidates():
       <div class="verdict" aria-live="polite">{panes('vase',states)}</div></div>'''
 
 
+def curriculum_cards():
+    # The examples follow the three tasks in the paper's curriculum figure.
+    examples = [
+        ('What is this object?',
+         'The model learns to recognize, locate and describe a desk by matching its 3D features to language.'),
+        ('Which desk is next to the sofa?',
+         'Supervised fine-tuning on verified program traces teaches the model to find the desks and the sofa before checking which pair is adjacent.'),
+        ('Where could I take a rest?',
+         'The model must infer that a sofa is a place to rest. When step-by-step labels are unavailable, training rewards accurate localization and structured reasoning.'),
+    ]
+    stages = doc.select('#method .stage-grid article')
+    cards = []
+    for i, (stage, (query, explanation)) in enumerate(zip(stages, examples, strict=True), 1):
+        cards.append(f'''<article class="stage-card step-{i}" data-stage="{i}">
+          <svg class="stage-scene" viewBox="0 0 180 130" aria-hidden="true">
+            <use href="#scene-{i}"></use>
+          </svg>
+          <div>
+            <h3><span>{stage.span.get_text(strip=True)}</span>{stage.h3.get_text(strip=True)}</h3>
+            <p class="instruction">“{query}”</p>
+            <p>{explanation}</p>
+          </div>
+        </article>''')
+    return ''.join(cards)
+
+
+def curriculum_node(figure):
+    zones = ''.join(
+        f'<button class="stage-hit step-{i}" data-stage="{i}" aria-label="Explore stage {i}: {stage.get_text(strip=True)}"></button>'
+        for i, stage in enumerate(doc.select('#method .stage-grid h3'), 1))
+    return f'''<article class="node" id="node-method" data-key="method" data-name="Training curriculum">
+      <div class="method-head">
+        <button class="node-title" data-read="method"><span>02</span>Training curriculum<i aria-hidden="true">↗</i></button>
+        <button id="expand-stages" aria-controls="stage-branch" aria-expanded="false">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h14M7 10V4h9M7 10v6h9"/>
+            <circle cx="16" cy="4" r="1.5"/><circle cx="16" cy="10" r="1.5"/><circle cx="16" cy="16" r="1.5"/></svg>
+          <span>Explore stages</span>
+        </button>
+      </div>
+      <div class="method-figure">{figure}{zones}</div>
+    </article>'''
+
+
 def benchmark(show_output=False):
     rows = doc.select('#results tbody tr')
     panels = []
@@ -101,8 +144,9 @@ def benchmark(show_output=False):
         lines = []
         for row in rows:
             cells = [escape(c.get_text(strip=True)) for c in row.select('td')]
-            name = (cells[0]+'<small>Output · '+cells[1]+'</small>' if show_output else
-                    cells[0].replace('APEIRIA + modular enhancement', 'APEIRIA + modules'))
+            name = cells[0]
+            if show_output:
+                name += '<small>Output · '+cells[1]+'</small>'
             lo, hi = cells[2+index*2:4+index*2]
             style = ' '.join(row.get('class', []))
             lines.append(f'<tr class="{style}"><th scope="row">{name}</th><td>{lo}</td><td>{hi}</td></tr>')
@@ -114,7 +158,7 @@ def benchmark(show_output=False):
 def modules():
     rows = [[cell.get_text(strip=True) for cell in row.select('td')]
             for row in doc.select('.module-chart-fallback tbody tr')]
-    short = ('Self','Opus plan','SegDINO3D','Both','Oracle')
+    short = ('Self','Opus plan','SegDINO3D','Modular enhancement','Oracle')
     panels = []
     for i, metric in enumerate(('Acc@0.25', 'F1@0.25'), start=1):
         bars = []
@@ -166,20 +210,21 @@ def build():
     cards = [
         home,
         node('motivation',1,'Three approaches to 3D reasoning',teaser),
-        node('method',2,'Training curriculum',method),
+        curriculum_node(method),
         node('trace',3,'Reasoning trace',demo),
         node('results',4,'Benchmark results',benchmark()+'<button class="open" data-read="results">All results →</button>'),
-        node('modules',5,'Modular inference',chart)
+        node('modules',5,'Modular enhancement',chart+
+             '<p class="enhancement-note">Claude 4.5 Opus plans + SegDINO3D object labels</p>')
     ]
     trace = f'''<div class="trace-detail">{demo}<div>{one('#trace .prose > p')}{one('.trace-steps')}</div></div>'''
     reader = {
         'abstract':('Abstract', str(one('#abstract .prose'))+'<div class="article-links">'+links()+'</div>'),
         'motivation':(text('#teaser-title'),teaser),
-        'method':(text('#method-title'),str(one('#method .section-heading p'))+method+str(one('.stage-grid'))),
+        'method':('Training curriculum', '<div class="stage-list">'+curriculum_cards()+'</div>'+method),
         'trace':('Reasoning trace', trace),
         'results':('ScanRefer and Multi3DRefer',str(one('#results .section-heading p'))+
                    str(one('#results .table-wrap'))+'<div class="compact-table">'+benchmark(show_output=True)+'</div>'),
-        'modules':('Modular inference',str(one('.modular-copy'))+'<div class="detail-chart">'+chart+str(one('.module-chart-fallback'))+'</div>'),
+        'modules':('Modular enhancement',str(one('.modular-copy'))+'<div class="detail-chart">'+chart+str(one('.module-chart-fallback'))+'</div>'),
         'bibtex':('BibTeX',str(one('.bib-card')))
     }
     pages=''.join(f'<section id="read-{key}" hidden><h2>{title}</h2>{body}</section>' for key,(title,body) in reader.items())
@@ -188,13 +233,16 @@ def build():
 {head}
 <body>
 {header}
+{(BETA/'curriculum.svg').read_text(encoding='utf-8')}
 <main id="map" tabindex="0" aria-label="APEIRIA research canvas" aria-describedby="hint">
   <div id="world">
     <svg class="connections" width="2040" height="1010" viewBox="0 0 2040 1010" aria-hidden="true">
       <defs><marker id="arrow" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto"><path d="M2 1L9 6L2 11"/></marker></defs>
       <g id="paths"></g>
+      <g id="stage-paths"></g>
     </svg>
     {''.join(cards)}
+    <aside id="stage-branch" class="stage-list" aria-label="Training stages" hidden></aside>
   </div>
 </main>
 <div class="hud">

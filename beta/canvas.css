@@ -38,9 +38,52 @@ html[data-theme=dark] #map{background-color:var(--paper);background-image:radial
 #node-motivation{left:560px;top:0;width:689px}
 #node-method{left:1330px;top:14px;width:710px}
 #node-method img{aspect-ratio:1900/898}
+.method-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+#map .method-head .node-title{width:auto;margin:0}
+#map #expand-stages{
+  display:inline-flex;align-items:center;gap:9px;padding:10px 14px;border:1px solid var(--brand-border);
+  font-size:19px;line-height:1.15;color:var(--teal-dark);font-weight:600;white-space:nowrap;
+  border-radius:8px;background:var(--soft)
+}
+#map #expand-stages:is(:hover,[aria-expanded=true]){background:#087b75;color:#fff}
+#expand-stages svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+.method-figure{position:relative}
+.step-1{--hue:#c76015;--tint:#fff2e5}
+.step-2{--hue:#3564b7;--tint:#eaf1ff}
+.step-3{--hue:#983997;--tint:#faebfb}
+html[data-theme=dark] .stage-card.step-1{--hue:#fdaf6a;--tint:#362919}
+html[data-theme=dark] .stage-card.step-2{--hue:#9bbdff;--tint:#172e49}
+html[data-theme=dark] .stage-card.step-3{--hue:#eda4ec;--tint:#3a2440}
+#map .stage-hit{position:absolute;left:5.8%;width:44.2%;height:29%;border-radius:3px}
+.stage-hit.step-1{top:6.5%}
+.stage-hit.step-2{top:37.3%;height:30%}
+.stage-hit.step-3{top:69.5%}
+#map .stage-hit.highlight{
+  box-shadow:0 0 0 3px var(--hue),0 0 0 6px #ffffffcb;outline:none
+}
+.stage-list{display:grid;gap:14px}
+#stage-branch{position:absolute;left:calc(100% + 82px);top:225px;width:605px;transform:translateY(-50%)}
+.stage-card{
+  border:1px solid var(--line);border-radius:13px;background:var(--surface);display:grid;
+  grid-template-columns:155px 1fr;align-items:center;gap:19px;padding:17px 21px 17px 13px;
+}
+#stage-branch .stage-card{box-shadow:1px 5px 0 #32433810,0 10px 28px #32433808}
+.stage-card.highlight{border-color:var(--hue)}
+.stage-scene{width:100%;color:var(--hue);background:var(--tint);border-radius:9px}
+.stage-card h3{font-size:16px;display:flex;align-items:center;gap:10px;margin:0 0 9px;line-height:1.3}
+.stage-card h3 span{padding:4px 7px;white-space:nowrap;color:var(--hue);background:var(--tint);
+  font:600 14px/1.2 var(--font-sans);border-radius:5px}
+.stage-card p{color:var(--muted);font-size:16px;line-height:1.42;margin:0}
+.stage-card .instruction{font:normal 23px/1.25 var(--font-serif);color:var(--ink);margin-bottom:7px}
+#read-method .stage-list{margin-bottom:24px}
+#stage-paths path{stroke-width:2.4;opacity:.64}
+#stage-paths path.highlight{opacity:1;stroke-width:4}
+.branch-open .node:not(#node-method),.branch-open #paths{opacity:.17}
+.branch-open #node-method{border-color:var(--brand-border)}
 #node-trace{left:1306px;top:509px;width:734px}
 #node-results{left:610px;top:535px;width:610px}
 #node-modules{left:0;top:505px;width:525px}
+.enhancement-note{color:var(--muted);font-size:18px;line-height:1.3;margin:14px 0 0;border-top:1px solid var(--line);padding-top:12px;text-wrap:balance}
 .node .choices{justify-content:flex-start;gap:8px;font-size:20px;margin-bottom:19px}
 .choices{gap:6px;flex-wrap:wrap;margin-bottom:16px}
 #map .choices button,dialog .choices button{font-weight:600;padding:.4em .85em;color:var(--muted);border-radius:7px}
@@ -50,6 +93,8 @@ html[data-theme=dark] #map{background-color:var(--paper);background-image:radial
 #node-results table{min-width:0;font-size:21px;line-height:1.25}
 #node-results :is(td,th){border-bottom:1px solid var(--line);padding:12px 9px;color:var(--ink);background:none}
 #node-results th{font-weight:500}
+#node-results tbody th{text-wrap:balance}
+#node-results thead th:not(:first-child){white-space:nowrap}
 #node-results thead th{font-size:18px;font-weight:650;color:var(--muted)}
 #node-results :is(td,th):not(:first-child){text-align:right}
 #node-results .ours>*{color:var(--teal-dark)}
@@ -80,9 +125,10 @@ html[data-theme=dark] #map{background-color:var(--paper);background-image:radial
 .verdict .trace-relations{font-size:15px;line-height:1.35}
 #node-trace .verdict .trace-relations{font-size:19px;line-height:1.23;gap:4px}
 #node-trace .verdict{min-height:54px;margin-left:10px}
-.bars{--name:6.15em;--val:2.6em;font-size:20px;font-variant-numeric:tabular-nums}
+.bars{--name:7.45em;--val:2.6em;font-size:20px;font-variant-numeric:tabular-nums}
 .scale-label{margin-left:var(--name);font-weight:600;font-size:inherit;color:var(--muted)}
 .bar{display:grid;grid-template-columns:var(--name) 1fr var(--val);align-items:center;min-height:2.22em}
+.bar span{font-size:.93em;line-height:1.13}
 .bar>div{display:flex;align-items:center;height:100%;background:linear-gradient(90deg,var(--line) 1px,transparent 1px) repeat-x;background-size:33.333% 100%;border-right:1px solid var(--line)}
 .bar b{text-align:right;font-weight:600}
 .bar i{height:.75em;background:var(--chart-scan-end,#238d85);border-radius:0 4px 4px 0}
@@ -139,7 +185,7 @@ footer button+button{text-align:right}
   .trace-detail,.detail-chart{grid-template-columns:1fr}
   .trace-detail .vase-demo{position:static;max-width:480px;margin:auto;width:100%}
   .detail-chart table{grid-area:auto}
-  .stage-grid{grid-template-columns:1fr}
+  .stage-card{grid-template-columns:125px 1fr;gap:16px}
 }
 @media(max-width:760px){
   .hud{padding:9px 10px;gap:6px}
@@ -153,6 +199,10 @@ footer button+button{text-align:right}
   .choices{gap:2px}
   dialog .choices button{font-size:13px;padding:.5em .6em}
   .pages h2{font-size:26px}
+  .stage-card{grid-template-columns:1fr;padding:15px;gap:9px}
+  .stage-scene{max-width:186px;justify-self:center}
+  .stage-card .instruction{font-size:21px}
+  .stage-card p{font-size:15px}
   .query{font-size:20px}
   .trace-objects{grid-template-columns:1fr}
   .detail-chart .bars{font-size:14px}
@@ -173,6 +223,8 @@ footer button+button{text-align:right}
   #node-motivation{left:15px;top:555px;width:525px}
   #node-motivation img{height:200px}
   #node-method{left:15px;top:1100px;width:525px}
+  #map .method-head .node-title{font-size:25px;gap:9px}
+  #map #expand-stages{font-size:18px;padding:8px 10px;gap:5px}
   #node-trace{left:606px;top:1070px;width:734px}
   #node-results{left:666px;top:540px;width:610px}
   #node-modules{left:710px;top:12px}

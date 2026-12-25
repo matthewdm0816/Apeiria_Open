@@ -20,10 +20,11 @@ const modularityLabels = [
   "Self",
   "Opus",
   "SegDINO",
-  "Full",
+  ["Modular", "enhancement"],
   ["Oracle", "upper bound"],
 ];
 const modularityOracleIndex = modularityLabels.length - 1;
+const compactChart = window.matchMedia("(max-width: 540px)");
 const modularitySeries = {
   scanRefer: [58.4, 58.6, 60.4, 60.5, 61.3],
   multi3DRefer: [59.2, 59.5, 60.6, 60.9, 61.3],
@@ -51,12 +52,9 @@ function createBarGradient(context, startColor, endColor) {
 
   if (!chartArea) return endColor;
 
-  const gradient = chart.ctx.createLinearGradient(
-    0,
-    chartArea.top,
-    0,
-    chartArea.bottom
-  );
+  const gradient = chart.options.indexAxis === "y"
+    ? chart.ctx.createLinearGradient(chartArea.right, 0, chartArea.left, 0)
+    : chart.ctx.createLinearGradient(0, chartArea.top, 0, chartArea.bottom);
 
   gradient.addColorStop(0, startColor);
   gradient.addColorStop(1, endColor);
@@ -77,7 +75,7 @@ const modularityOracleGuidePlugin = {
   beforeDatasetsDraw(chart) {
     const { ctx, chartArea, scales } = chart;
 
-    if (!chartArea || !scales?.x || !scales?.y) return;
+    if (chart.options.indexAxis === "y" || !chartArea || !scales?.x || !scales?.y) return;
 
     const previousX = scales.x.getPixelForValue(modularityOracleIndex - 1);
     const oracleX = scales.x.getPixelForValue(modularityOracleIndex);
@@ -122,6 +120,22 @@ const modularityDeltaPlugin = {
     const m3dMeta = chart.getDatasetMeta(1);
 
     if (!scanMeta?.data?.length || !m3dMeta?.data?.length) return;
+
+    // On phones each bar has its own value. Tapping the pair still shows the deltas.
+    if (chart.options.indexAxis === "y") {
+      ctx.save();
+      ctx.fillStyle = getCssVar("--module-value");
+      ctx.font = '650 11px "Segoe UI", sans-serif';
+      ctx.textBaseline = "middle";
+      [scanMeta, m3dMeta].forEach((meta, datasetIndex) => {
+        if (!chart.isDatasetVisible(datasetIndex)) return;
+        meta.data.forEach((bar, i) => {
+          ctx.fillText(chart.data.datasets[datasetIndex].data[i].toFixed(1), bar.x + 4, bar.y);
+        });
+      });
+      ctx.restore();
+      return;
+    }
 
     ctx.save();
     ctx.font = `700 10px ${getCssVar("--font-sans")}`;
@@ -221,6 +235,8 @@ const buildModularityChartData = () => ({
 });
 
 const buildModularityChartOptions = () => ({
+  indexAxis: compactChart.matches ? "y" : "x",
+  layout: { padding: { right: compactChart.matches ? 27 : 0 } },
   responsive: true,
   maintainAspectRatio: false,
   animation: reduceMotion ? false : { duration: 500, easing: "easeOutQuart" },
@@ -229,7 +245,7 @@ const buildModularityChartOptions = () => ({
     mode: "index",
   },
   scales: {
-    x: {
+    [compactChart.matches ? "y" : "x"]: {
       grid: {
         display: false,
       },
@@ -247,7 +263,7 @@ const buildModularityChartOptions = () => ({
         },
       },
     },
-    y: {
+    [compactChart.matches ? "x" : "y"]: {
       min: 56,
       max: 62,
       border: {
@@ -257,7 +273,7 @@ const buildModularityChartOptions = () => ({
         color: getCssVar("--chart-grid"),
       },
       ticks: {
-        stepSize: 1,
+        stepSize: compactChart.matches ? 2 : 1,
         color: getCssVar("--module-axis"),
         font: {
           family: getCssVar("--font-sans"),
@@ -446,49 +462,56 @@ const updateHeader = () => {
 window.addEventListener("scroll", updateHeader, { passive: true });
 updateHeader();
 
-// Pass the section in view, even after scrolling away from a previous hash.
+// The outline, header and Canvas link follow the same reading position.
 const canvasLink = document.querySelector(".canvas-link");
 if (canvasLink) {
   if (location.protocol === "file:" && canvasLink.getAttribute("href") === "beta/") {
     canvasLink.href = "beta/index.html";
   }
-  const targets = [...document.querySelectorAll("main > section[id]")];
-  const syncCanvasLink = () => {
-    const line = Math.min(innerHeight * 0.35, 210);
-    const section = targets.filter(el => el.getBoundingClientRect().top <= line).pop();
+  const outline = [...document.querySelectorAll(".outline a")];
+  const targets = outline.map(link => document.getElementById(link.hash.slice(1)));
+  const darkBand = document.querySelector("main .section-band.dark");
+  let current, scheduled;
+  const syncSection = () => {
+    scheduled = false;
+    const line = Math.min(170, Math.max(75, innerHeight * 0.25));
     const bottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-    const target = bottom ? "bibtex" : section?.id || "";
-    if (canvasLink.hash.slice(1) !== target) canvasLink.hash = target;
+    let index = targets.findLastIndex(section => section.getBoundingClientRect().top <= line);
+    if (bottom) {
+      // On tall screens two different anchors can share the final scroll position.
+      const requested = outline.findIndex(link => link.hash === location.hash);
+      index = requested >= 0 && targets[requested].getBoundingClientRect().top >= header.offsetHeight - 1
+        ? requested : targets.length - 1;
+    }
+    if (outline[0].offsetWidth && darkBand) {
+      // Results is a full-bleed dark band. Keep each link readable as it crosses the edge.
+      const band = darkBand.getBoundingClientRect();
+      const positions = outline.map(link => link.getBoundingClientRect());
+      outline.forEach((link, i) => {
+        const {top, bottom} = positions[i];
+        const mid = (top + bottom) / 2;
+        link.classList.toggle("on-dark", mid > band.top && mid < band.bottom);
+        link.classList.toggle("at-boundary", bottom > band.top && top < band.bottom);
+      });
+    }
+    const active = outline[Math.max(0, index)];
+    if (active === current) return;
+    current?.removeAttribute("aria-current");
+    current = active;
+    active.setAttribute("aria-current", "location");
+    canvasLink.hash = active.hash === "#top" ? "" : active.hash;
+    navLinks.forEach(link => link.classList.toggle("is-active", link.hash === active.hash));
   };
-  window.addEventListener("scroll", syncCanvasLink, { passive: true });
-  window.addEventListener("resize", syncCanvasLink);
-  new ResizeObserver(syncCanvasLink).observe(document.querySelector("main"));
-  syncCanvasLink();
+  const schedule = () => {
+    if (!scheduled) requestAnimationFrame(syncSection);
+    scheduled = true;
+  };
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule);
+  window.addEventListener("hashchange", schedule);
+  new ResizeObserver(schedule).observe(document.querySelector("main"));
+  syncSection();
 }
-
-const sections = navLinks
-  .map((link) => document.querySelector(link.getAttribute("href")))
-  .filter(Boolean);
-
-const observer = new IntersectionObserver(
-  (entries) => {
-    const visible = entries
-      .filter((entry) => entry.isIntersecting)
-      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-
-    if (!visible) return;
-
-    navLinks.forEach((link) => {
-      link.classList.toggle(
-        "is-active",
-        link.getAttribute("href") === `#${visible.target.id}`
-      );
-    });
-  },
-  { rootMargin: "-25% 0px -60% 0px", threshold: [0.12, 0.4, 0.7] }
-);
-
-sections.forEach((section) => observer.observe(section));
 
 const peekObserver = new IntersectionObserver(
   (entries) => {
@@ -572,6 +595,11 @@ teaserViewers.forEach((viewer) => {
 });
 
 initModularityChart();
+compactChart.addEventListener("change", () => {
+  if (!modularityChart) return;
+  modularityChart.destroy();
+  initModularityChart();
+});
 
 footnoteLinks.forEach((link) => {
   link.addEventListener("click", (event) => {

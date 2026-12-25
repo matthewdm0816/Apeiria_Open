@@ -294,6 +294,55 @@ button {
   transform: scaleX(1);
 }
 
+.outline { display: none; }
+
+@media screen and (min-width: 1280px) and (min-height: 445px) {
+  /* Reserve the margin only on the article. The canvas uses the full viewport. */
+  :root {
+    --rail: clamp(134px, 10.6vw, 174px);
+  }
+
+  .outline ~ main .container {
+    max-width: calc(100% - 2 * var(--rail));
+  }
+
+  .outline ~ main .title-block h1 { font-size: min(4.15rem, 4.06vw); }
+  .site-nav { display: none; }
+
+  .outline {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    right: calc(50% + min(580px, 50% - var(--rail)) + 12px);
+    width: calc(var(--rail) - 24px);
+    display: flex;
+    flex-direction: column;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.38;
+  }
+
+  .outline a {
+    --highlight: var(--teal);
+    padding: 8px 4px 8px 11px;
+    border-left: 2px solid transparent;
+    box-shadow: -1px 0 var(--line);
+    text-wrap: balance;
+  }
+
+  .outline a.on-dark {
+    --highlight: #70e4d4;
+    color: var(--dark-section-muted);
+    box-shadow: -1px 0 #455654;
+    background: var(--dark-section-bg);
+  }
+  .outline a.at-boundary:not(.on-dark) { background: var(--paper); }
+  .outline a:hover, .outline a[aria-current] { color: var(--highlight); }
+  .outline a[aria-current] { border-color: currentColor; font-weight: 650; }
+  .outline a:focus-visible { outline: 2px solid var(--focus-ring); }
+}
+
 .projects-menu {
   position: relative;
 }
@@ -1613,6 +1662,10 @@ pre {
   .footer-inner {
     flex-direction: column;
   }
+}
+
+@media (max-width: 540px) {
+  .module-chart-canvas { height: 380px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

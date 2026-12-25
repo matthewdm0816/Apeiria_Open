@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="desk" stroke="#785642" stroke-linejoin="round" stroke-width="1.15">
+      <path fill="#ac7851" d="M3 15v21l3 1V17M16 9v20l3 1V10M46 23v20l3 1V22M33 30v20l3 1V30"/>
+      <path fill="#b77f54" d="M0 13v4l36 17 16-9v-4L36 30Z"/>
+      <path fill="#efc590" d="M0 13 16 4 52 21 36 30Z"/>
+      <path fill="#fffdf7" stroke-width=".8" d="M9 13 17 9 27 14 19 18Z"/>
+      <path fill="#607587" stroke="#465461" d="M32 9v9l10 5V14Z"/>
+      <path fill="#abc9cc" stroke="#465461" d="M32 18l-6 3 10 5 6-3Z"/>
+    </g>
+    <g id="sofa" stroke="#2f5874" stroke-width="1.2" stroke-linejoin="round">
+      <path stroke-width="3.5" d="M7 32v7m39 11v7m16-16v6"/>
+      <path fill="#6e9fbc" d="M3 20 21 9l44 21v13L46 54 3 34Z"/>
+      <path fill="#80aec7" d="M15 23V6Q15 2 20 4l40 19q4 2 4 5v13Z"/>
+      <path fill="#c2e0ed" d="M13 7q1-4 5-2l39 19q3 2 3 5v11L13 21Z"/>
+      <path fill="#527e9e" d="M4 20 46 40v14L4 34Z"/>
+      <path fill="#9fcde4" d="M4 24 16 17l42 20-13 7Z"/>
+      <path d="M36 14v13l-12 7v5" fill="none"/>
+      <path fill="#84b4cf" d="M1 18 13 11l6 3v6L6 27v8l-5-2Z"/>
+      <path fill="#6398bd" d="M43 38 58 30l6 3v10l-17 11-4-2Z"/>
+      <path fill="#c4e2ee" d="M1 18 13 11l6 3-13 7ZM43 38l15-8 6 3-16 8Z"/>
+    </g>
+    <g id="floor" stroke-linejoin="round">
+      <path fill="currentColor" opacity=".09" d="M4 75 97 17 176 55 83 116Z"/>
+      <path fill="none" stroke="currentColor" stroke-width=".9" opacity=".34" d="M4 75 97 17 176 55 83 116ZM35 56l79 40M66 36l79 40M30 88l93-59M57 102l93-60"/>
+    </g>
+    <g id="desk-box" transform="translate(11 24)" fill="none" stroke="currentColor" stroke-width="1.9" stroke-dasharray="3 2" stroke-linejoin="round">
+      <path d="M0 12 20 1l40 19v36L40 68 0 48ZM0 12l40 20 20-12M40 32v36"/>
+    </g>
+    <g id="scene-1">
+      <use href="#floor"/>
+      <use href="#desk" x="116" y="8" opacity=".19"/>
+      <use href="#sofa" x="59" y="52" opacity=".19"/>
+      <use href="#desk" x="15" y="32"/>
+      <use href="#desk-box"/>
+    </g>
+    <g id="scene-2">
+      <use href="#floor"/>
+      <use href="#desk" x="116" y="8" opacity=".58"/>
+      <use href="#desk" x="15" y="32"/>
+      <use href="#sofa" x="59" y="52"/>
+      <use href="#desk-box"/>
+      <path d="M41 31Q64 10 90 54M82 51l8 3 2-9" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="scene-3">
+      <use href="#floor"/>
+      <use href="#desk" x="116" y="8" opacity=".45"/>
+      <use href="#desk" x="15" y="32" opacity=".45"/>
+      <use href="#sofa" x="59" y="52"/>
+      <path d="M54 57 74 45l56 26v34l-22 14-54-26ZM54 57l54 27 22-13M108 84v35" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2" stroke-linejoin="round"/>
+    </g>
+  </defs>
+</svg>

@@ -96,6 +96,16 @@
       </div>
     </header>
 
+    <nav class="outline" aria-label="On this page">
+      <a href="#top">Overview</a>
+      <a href="#motivation">Motivation</a>
+      <a href="#abstract">Abstract</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#trace">Reasoning trace</a>
+      <a href="#modules">Modular enhancement</a>
+      <a href="#bibtex">BibTeX</a>
+    </nav>
     <main id="top">
       <section class="hero section-band" aria-labelledby="paper-title">
         <div class="container title-block">
@@ -447,20 +457,21 @@
       <section id="modules" class="section-band" aria-labelledby="modular-title">
         <div class="container modular-layout">
           <div>
-            <div class="section-kicker">Modularity</div>
-            <h2 id="modular-title">External perception and plans can lift the reasoning performance.</h2>
+            <div class="section-kicker">Modular enhancement</div>
+            <h2 id="modular-title">How much do planning and perception each contribute?</h2>
             <p class="modular-copy">
-              As APEIRIA keeps planning and execution decoupled, the same
-              reasoning scaffold can accept a stronger planner or a stronger scene
-              parser at inference time. Claude Opus plans help slightly, while better perception from SegDINO3D drives the larger gains, suggesting the current bottleneck is mostly visual rather than planning.
+              Modular enhancement combines plans from Claude 4.5 Opus with object labels
+              from SegDINO3D at inference time. We replace planning and perception
+              separately to measure their contributions. On both benchmarks, improving
+              perception alone accounts for most of the gain.
             </p>
           </div>
           <div class="module-visual">
             <div class="module-card" data-modularity-card>
               <div class="module-chart-header">
                 <div>
-                  <span>Modularity Analysis</span>
-                  <strong>Inference-time module replacement</strong>
+                  <span>Modular enhancement</span>
+                  <strong>Planning and perception at inference time</strong>
                 </div>
               </div>
               <div class="module-chart-canvas">

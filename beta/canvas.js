@@ -4,6 +4,15 @@
 const $ = id => document.getElementById(id);
 const map = $('map'), world = $('world'), jump = $('jump');
 const nodes = [...world.querySelectorAll('.node')];
+const method = $('node-method');
+const expand = $('expand-stages');
+const branch = $('stage-branch');
+const stagePaths = $('stage-paths');
+const canBranch = matchMedia('(min-width: 1000px) and (min-height: 610px)');
+const hits = [...method.querySelectorAll('.stage-hit')];
+// The branch and the reading pane share one set of examples.
+branch.append(...[...$('read-method').querySelector('.stage-list').children].map(card=>card.cloneNode(true)));
+let savedView;
 const reader = $('reader'), box = $('lightbox');
 const pages = reader.querySelector('.pages');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -54,6 +63,7 @@ function draw() {
 }
 function move(target,animate=false) {
   cancelAnimationFrame(frame);
+  frame=null;
   if(!animate || reduced.matches) {
     Object.assign(camera,target);
     draw();
@@ -65,6 +75,7 @@ function move(target,animate=false) {
     for(const key of ['x','y','scale']) camera[key]=target[key]+(initial[key]-target[key])*(1-progress)**3;
     draw();
     if(progress<1)frame=requestAnimationFrame(tick);
+    else frame=null;
   }
   frame=requestAnimationFrame(tick);
 }
@@ -77,6 +88,84 @@ function fit(target) {
           y:portrait.matches && target===nodes[0]?Math.min(y,34):y,scale};
 }
 function minZoom(){return Math.min(.22,fit(world).scale)}
+
+function highlightStage(index) {
+  for(const list of [hits,branch.children,stagePaths.children]){
+    [...list].forEach((item,i)=>item.classList.toggle('highlight',i===index));
+  }
+}
+function frameStages(animated) {
+  const left=method.offsetLeft, right=branch.offsetLeft+branch.offsetWidth;
+  const center=method.offsetTop+method.offsetHeight/2;
+  branch.style.top=center+'px';
+  const top=center-branch.offsetHeight/2;
+  const startX=left+method.offsetWidth, endX=branch.offsetLeft;
+  const mid=(startX+endX)/2;
+  stagePaths.replaceChildren(...hits.map((hit,i)=>{
+    const card=branch.children[i];
+    const y1=method.offsetTop+hit.offsetParent.offsetTop+hit.offsetTop+hit.offsetHeight/2;
+    const y2=top+card.offsetTop+card.offsetHeight/2;
+    const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+    path.setAttribute('d',`M${startX} ${y1} C${mid} ${y1} ${mid} ${y2} ${endX} ${y2}`);
+    path.style.stroke='var(--hue)';
+    path.classList.add('step-'+(i+1));
+    path.classList.toggle('highlight',hit.classList.contains('highlight'));
+    return path;
+  }));
+  const scale=Math.min(1.35,(map.clientWidth-76)/(right-left),
+    (map.clientHeight-64)/Math.max(branch.offsetHeight,method.offsetHeight));
+  move({scale,x:map.clientWidth/2-(left+right)/2*scale,y:map.clientHeight/2-center*scale},animated);
+}
+function closeStages(restore) {
+  if(!savedView)return;
+  const previous=savedView;
+  savedView=null;
+  branch.hidden=true;
+  world.classList.remove('branch-open');
+  stagePaths.replaceChildren();
+  highlightStage(-1);
+  expand.setAttribute('aria-expanded','false');
+  expand.querySelector('span').textContent='Explore stages';
+  if(restore){
+    mark(previous.focus);
+    move(previous.camera,true);
+  }
+}
+function showStages(index) {
+  if(!canBranch.matches){
+    read('method');
+    const card=$('read-method').querySelectorAll('.stage-card')[index];
+    if(card){
+      card.classList.add('highlight');
+      card.scrollIntoView({block:'center',behavior:'instant'});
+    }
+    return;
+  }
+  if(!savedView){
+    savedView={focus,camera:{...camera}};
+    branch.hidden=false;
+    world.classList.add('branch-open');
+    expand.setAttribute('aria-expanded','true');
+    expand.querySelector('span').textContent='Close stages';
+  }
+  mark('method');
+  highlightStage(index);
+  frameStages(true);
+}
+for(const group of [hits,branch.children]){
+  [...group].forEach((card,index)=>{
+    card.addEventListener('pointerenter',e=>{
+      if(frame===null && e.pointerType==='mouse' && !pointers.size)highlightStage(index);
+    });
+    // Moving the camera under a stationary cursor must not replace the chosen stage.
+    card.addEventListener('pointermove',e=>{
+      if(e.pointerType==='mouse' && !pointers.size && (e.movementX || e.movementY))highlightStage(index);
+    });
+    card.addEventListener('focus',()=>highlightStage(index));
+    card.addEventListener('pointerleave',()=>{if(!savedView)highlightStage(-1)});
+    card.addEventListener('blur',()=>{if(!savedView)highlightStage(-1)});
+  });
+}
 function mark(key) {
   focus=key;
   jump.value=key;
@@ -84,6 +173,7 @@ function mark(key) {
   nodes.forEach(n=>n.classList.toggle('current',n.dataset.key===key));
 }
 function go(key,animate=true) {
+  closeStages(false);
   const target=key==='all'?world:$('node-'+key);
   mark(key);
   move(fit(target),animate);
@@ -163,6 +253,7 @@ map.addEventListener('click',e=>{
   e.preventDefault();e.stopPropagation();
 },true);
 map.addEventListener('focusin',e=>{
+  if(savedView)return;
   const node=e.target.closest('.node');
   if(node && !reader.open && e.target.matches(':focus-visible') && !pointers.size){
     const rect=node.getBoundingClientRect(),bounds=map.getBoundingClientRect();
@@ -173,6 +264,7 @@ map.addEventListener('focusin',e=>{
 // The reading pane leaves the pan and zoom untouched, including on mobile.
 function read(key) {
   pageKey=key;
+  $('read-method').querySelectorAll('.highlight').forEach(card=>card.classList.remove('highlight'));
   pageLink.hash=key;
   const index=nodes.findIndex(n=>n.dataset.key===key);
   for(const s of pages.children) s.hidden=s.id!=='read-'+key;
@@ -213,6 +305,24 @@ function choose(group,index) {
     panel.hidden=panel.dataset.index!==index;
 }
 document.addEventListener('click',e=>{
+  if(e.target.closest('#expand-stages')){
+    if(savedView)closeStages(true);
+    else showStages(-1);
+    return;
+  }
+  const hit=e.target.closest('.stage-hit');
+  if(hit){
+    const index=hits.indexOf(hit);
+    if(savedView && focus==='method')highlightStage(index);
+    else showStages(index);
+    return;
+  }
+  const stage=e.target.closest('#stage-branch .stage-card');
+  if(stage){highlightStage(Number(stage.dataset.stage)-1);return}
+  if(savedView && e.target.closest('#map') && !e.target.closest('#node-method')){
+    closeStages(true);
+    return;
+  }
   const choice=e.target.closest('[data-choice]');
   if(choice){
     choose(choice.dataset.choice,choice.dataset.index);
@@ -239,6 +349,7 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='0'||e.key==='Home')go('all');
   else if(e.key==='+'||e.key==='=')zoom(1.25);
   else if(e.key==='-')zoom(.8);
+  else if(e.key==='Escape' && savedView)closeStages(true);
   else if(e.key==='Escape')go('all');
   else return;
   e.preventDefault();
@@ -247,12 +358,18 @@ function enter() {
   const entry=location.hash.slice(1);
   if(reader.open)reader.close();
   go(nodes.some(n=>n.dataset.key===entry)?entry:(narrow.matches?'abstract':'all'),false);
-  if(entry==='bibtex')read('bibtex');
+  if(entry==='curriculum')showStages(-1);
+  else if(entry==='bibtex')read('bibtex');
 }
 enter();
 addEventListener('hashchange',enter);
 const layout=new ResizeObserver(()=>{
   connect();
+  if(savedView){
+    if(canBranch.matches){frameStages(false);return}
+    closeStages(false);
+    mark('method');
+  }
   if(focus!=='pan')move(fit(focus==='all'?world:$('node-'+focus)));
 });
 layout.observe(map);
