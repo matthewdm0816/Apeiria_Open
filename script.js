@@ -446,6 +446,26 @@ const updateHeader = () => {
 window.addEventListener("scroll", updateHeader, { passive: true });
 updateHeader();
 
+// Pass the section in view, even after scrolling away from a previous hash.
+const canvasLink = document.querySelector(".canvas-link");
+if (canvasLink) {
+  if (location.protocol === "file:" && canvasLink.getAttribute("href") === "beta/") {
+    canvasLink.href = "beta/index.html";
+  }
+  const targets = [...document.querySelectorAll("main > section[id]")];
+  const syncCanvasLink = () => {
+    const line = Math.min(innerHeight * 0.35, 210);
+    const section = targets.filter(el => el.getBoundingClientRect().top <= line).pop();
+    const bottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    const target = bottom ? "bibtex" : section?.id || "";
+    if (canvasLink.hash.slice(1) !== target) canvasLink.hash = target;
+  };
+  window.addEventListener("scroll", syncCanvasLink, { passive: true });
+  window.addEventListener("resize", syncCanvasLink);
+  new ResizeObserver(syncCanvasLink).observe(document.querySelector("main"));
+  syncCanvasLink();
+}
+
 const sections = navLinks
   .map((link) => document.querySelector(link.getAttribute("href")))
   .filter(Boolean);
@@ -587,7 +607,9 @@ copyButton?.addEventListener("click", async () => {
     setTimeout(() => {
       copyButton.textContent = "Copy";
     }, 1400);
-  } catch {
-    copyButton.textContent = "Select";
+  } catch (error) {
+    console.warn("Clipboard unavailable. Selected BibTeX for manual copying.", error);
+    window.getSelection().selectAllChildren(target);
+    copyButton.textContent = "Selected";
   }
 });

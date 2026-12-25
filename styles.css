@@ -1464,7 +1464,7 @@ pre {
   .split.reverse,
   .modular-layout,
   .bib-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .idea-grid,
@@ -1578,6 +1578,12 @@ pre {
 
   .module-card {
     padding: 20px 16px 18px;
+  }
+
+  .module-visual .module-chart-fallback :is(th, td) {
+    padding: 10px 4px;
+    font-size: 0.78rem;
+    overflow-wrap: anywhere;
   }
 
   .module-chart-canvas {

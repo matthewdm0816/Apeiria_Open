@@ -35,6 +35,7 @@
       })();
     </script>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="reading-mode.css">
   </head>
   <body>
     <header class="site-header" data-header>
@@ -49,6 +50,10 @@
           <a href="#results">Results</a>
           <a href="#bibtex">BibTeX</a>
         </nav>
+        <div class="reading-mode" role="group" aria-label="Reading mode">
+          <span aria-current="page">Page</span>
+          <a class="canvas-link" href="beta/">Canvas <small>Beta</small></a>
+        </div>
         <div class="projects-menu" data-projects-menu>
           <button class="projects-menu-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Other projects" data-projects-menu-trigger>
             <span>Projects</span>
@@ -141,7 +146,7 @@
         </div>
       </section>
 
-      <section class="teaser-section section-band light" aria-labelledby="teaser-title">
+      <section id="motivation" class="teaser-section section-band light" aria-labelledby="teaser-title">
         <div class="container">
           <div class="section-kicker">Motivation</div>
           <h2 id="teaser-title">Interpretable programs meet flexible 3D MLLMs.</h2>
@@ -364,7 +369,7 @@
         </div>
       </section>
 
-      <section class="section-band light" aria-labelledby="qual-title">
+      <section id="trace" class="section-band light" aria-labelledby="qual-title">
         <div class="container split reverse">
           <div class="prose">
             <div class="section-kicker">Reasoning Behavior</div>
@@ -439,7 +444,7 @@
         </div>
       </section>
 
-      <section class="section-band" aria-labelledby="modular-title">
+      <section id="modules" class="section-band" aria-labelledby="modular-title">
         <div class="container modular-layout">
           <div>
             <div class="section-kicker">Modularity</div>

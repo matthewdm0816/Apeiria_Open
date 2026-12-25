@@ -6,6 +6,12 @@ Static GitHub Pages project page for:
 
 Open `index.html` directly or publish this `project-page/` directory as the GitHub Pages source.
 
+## Canvas beta
+
+Use the Page / Canvas switch to move between the article and the research canvas at `beta/`. Drag to pan, pinch or Ctrl+scroll to zoom, and click a section to read it. Press 0 to fit the canvas.
+
+After editing the page content, run `python tools/build_canvas.py` with Beautiful Soup 4 installed. The script rebuilds `beta/index.html` from the page's text, figures, reasoning trace, and results. The canvas uses the same theme and resources as the article.
+
 ## Files
 
 - `index.html`: page markup

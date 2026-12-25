@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="APEIRIA project page: distilling neuro-symbolic programs into 3D multi-modal LLMs for interpretable spatial reasoning." name="description"/>
+<meta content="light dark" name="color-scheme"/>
+<meta content="#f7fbfb" name="theme-color"/>
+<title>APEIRIA · Research canvas</title>
+<link href="../favicon.ico" rel="icon" sizes="any"/>
+<link href="../assets/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="../assets/icon-192.png" rel="icon" sizes="192x192" type="image/png"/>
+<link href="../assets/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+<script>
+      (function () {
+        var storageKey = "apeiria-theme";
+        var preferredTheme = "light";
+
+        try {
+          var storedTheme = localStorage.getItem(storageKey);
+          var systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          preferredTheme = systemPrefersDark ? "dark" : "light";
+
+          if (storedTheme === "dark" || storedTheme === "light") {
+            preferredTheme = storedTheme;
+          }
+        } catch (error) {
+          preferredTheme = "light";
+        }
+
+        document.documentElement.dataset.theme = preferredTheme;
+        document
+          .querySelector('meta[name="theme-color"]')
+          ?.setAttribute("content", preferredTheme === "dark" ? "#0d1314" : "#f7fbfb");
+      })();
+    </script>
+<link href="../styles.css" rel="stylesheet"/>
+<link href="../reading-mode.css" rel="stylesheet"/>
+<link href="canvas.css" rel="stylesheet"/><meta content="noindex" name="robots"/></head>
+<body>
+<header class="site-header" data-header="">
+<a aria-label="Fit APEIRIA canvas" class="brand" href="#" id="home">
+<span class="brand-mark"><img alt="" src="../assets/icon-192.png"/></span>
+<span>APEIRIA</span>
+</a>
+<div class="header-actions">
+<nav aria-label="Paper resources" class="resource-nav"><a href="../assets/paper.pdf" rel="noopener" target="_blank">Paper ↗</a><a href="https://github.com/oceanflowlab/APEIRIA" rel="noopener" target="_blank">Code ↗</a><a href="https://huggingface.co/kmichiru/OpenApeiria" rel="noopener" target="_blank">Model ↗</a></nav>
+<div aria-label="Reading mode" class="reading-mode" role="group"><a class="regular" href="../">Page</a><span aria-current="page">Canvas <small>Beta</small></span></div>
+<div class="projects-menu" data-projects-menu="">
+<button aria-expanded="false" aria-haspopup="true" aria-label="Other projects" class="projects-menu-trigger" data-projects-menu-trigger="" type="button">
+<span>Projects</span>
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<path d="m6 9 6 6 6-6"></path>
+</svg>
+</button>
+<nav aria-label="Other projects" class="projects-menu-panel">
+<a href="https://matthewdm0816.github.io/ARIADNE/" rel="noopener" target="_blank">
+<span>ARIADNE</span>
+<small>Disambiguation-guided active perception for zero-shot 3D visual grounding</small>
+</a>
+<a href="https://matthewdm0816.github.io/tripalign-mvscanqa/" rel="noopener" target="_blank">
+<span>MV-ScanQA / TripAlign</span>
+<small>Multi-view 3D reasoning evaluation and pre-training dataset</small>
+</a>
+<a href="https://matthewdm0816.github.io/BridgeQA-project/" rel="noopener" target="_blank">
+<span>BridgeQA</span>
+<small>Fusion approach for 3D visual question answering</small>
+</a>
+</nav>
+</div>
+<button aria-label="Switch to dark mode" aria-pressed="false" class="theme-toggle" data-theme-toggle="" title="Switch to dark mode" type="button">
+<svg aria-hidden="true" class="theme-icon theme-icon-moon" viewbox="0 0 24 24">
+<path d="M20.6 14.7A7.8 7.8 0 0 1 9.3 3.4a8.6 8.6 0 1 0 11.3 11.3z"></path>
+</svg>
+<svg aria-hidden="true" class="theme-icon theme-icon-sun" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="4"></circle>
+<path d="M12 2v2"></path>
+<path d="M12 20v2"></path>
+<path d="m4.93 4.93 1.41 1.41"></path>
+<path d="m17.66 17.66 1.41 1.41"></path>
+<path d="M2 12h2"></path>
+<path d="M20 12h2"></path>
+<path d="m6.34 17.66-1.41 1.41"></path>
+<path d="m19.07 4.93-1.41 1.41"></path>
+</svg>
+<span class="sr-only" data-theme-toggle-text="">Switch to dark mode</span>
+</button>
+</div>
+</header>
+<main id="map" tabindex="0" aria-label="APEIRIA research canvas" aria-describedby="hint">
+  <div id="world">
+    <svg class="connections" width="2040" height="1010" viewBox="0 0 2040 1010" aria-hidden="true">
+      <defs><marker id="arrow" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto"><path d="M2 1L9 6L2 11"/></marker></defs>
+      <g id="paths"></g>
+    </svg>
+    <article class="node cover" id="node-abstract" data-key="abstract" data-name="Abstract">
+      <div class="conference">ICML 2026</div>
+      <h1>APEIRIA</h1><p>Distilling <span>Neuro-Symbolic</span> Programs into <span>3D Multi-modal LLMs</span></p>
+      <div class="byline"><a href="https://matthewdm0816.github.io/" rel="noopener" target="_blank">Wentao Mo</a> <a href="https://www.csyangliu.com/" rel="noopener" target="_blank">Yang Liu</a></div><div class="institute">Wangxuan Institute of Computer Technology, Peking University</div>
+      <div class="actions"><button data-read="abstract">Abstract ↗</button><button data-read="bibtex">BibTeX</button></div>
+    </article><article class="node" id="node-motivation" data-key="motivation" data-name="Three approaches to 3D reasoning">
+      <button class="node-title" data-read="motivation"><span>01</span>Three approaches to 3D reasoning<i aria-hidden="true">↗</i></button>
+      <div class="choices" role="group" aria-label="Select approach"><button data-choice="approach" data-index="0" aria-pressed="false">3D MLLM</button><button data-choice="approach" data-index="1" aria-pressed="false">NS3D</button><button data-choice="approach" data-index="2" aria-pressed="true">APEIRIA</button></div><div data-pane="approach" data-index="0" hidden><img draggable="false" src="../assets/teaser-3d-mllm.webp" alt="3D multi-modal LLM block showing complex instruction and open-set concept support, but black-box reasoning."></div><div data-pane="approach" data-index="1" hidden><img draggable="false" src="../assets/teaser-ns3d.webp" alt="Neuro-symbolic methods block showing interpretable reasoning and program generalizability, but limited complex instruction and open-set concept support."></div><div data-pane="approach" data-index="2"><img draggable="false" src="../assets/teaser-apeiria.webp" alt="APEIRIA block combining neuro-symbolic interpretability with 3D multi-modal LLM flexibility through transparent 3D chain-of-thought."></div>
+    </article><article class="node" id="node-method" data-key="method" data-name="Training curriculum">
+      <button class="node-title" data-read="method"><span>02</span>Training curriculum<i aria-hidden="true">↗</i></button>
+      <img draggable="false" src="../assets/method.webp" alt="Method overview showing three-stage curriculum and program-to-chain-of-thought translation.">
+    </article><article class="node" id="node-trace" data-key="trace" data-name="Reasoning trace">
+      <button class="node-title" data-read="trace"><span>03</span>Reasoning trace<i aria-hidden="true">↗</i></button>
+      <div class="vase-demo"><p class="query">Find the vase to the left of the computer.</p>
+      <div class="plan" role="group" aria-label="Filtered objects in the x–y plane. Choose a vase.">
+        <button data-choice="vase" data-index="0" aria-pressed="true"
+              style="left:12.083%;top:14.510%">
+              <svg viewBox="0 0 46 45" aria-hidden="true"><path d="M14 4Q23 2 32 4L29 12C29 19 41 23 39 31Q38 37 31 41H15Q8 37 7 31C5 23 17 19 17 12Z"/>
+              <path d="M10 24Q23 30 36 24M15 7H31"/></svg><b>Vase 0</b></button><button data-choice="vase" data-index="1" aria-pressed="false"
+              style="left:87.846%;top:31.576%">
+              <svg viewBox="0 0 46 45" aria-hidden="true"><path d="M14 4Q23 2 32 4L29 12C29 19 41 23 39 31Q38 37 31 41H15Q8 37 7 31C5 23 17 19 17 12Z"/>
+              <path d="M10 24Q23 30 36 24M15 7H31"/></svg><b>Vase 1</b></button><span class="computer" style="left:28.446%;top:79.514%">
+              <svg viewBox="0 0 46 45" aria-hidden="true"><rect x="3" y="5" width="40" height="28" rx="3"/>
+              <path d="M3 27H43M23 33V40M13 40H33"/></svg><b>Computer 4</b></span><span class="computer" style="left:16.071%;top:65.961%">
+              <svg viewBox="0 0 46 45" aria-hidden="true"><rect x="3" y="5" width="40" height="28" rx="3"/>
+              <path d="M3 27H43M23 33V40M13 40H33"/></svg><b>Computer 11</b></span><span class="pick">Select a vase</span><small>x–y plane</small>
+      </div>
+      <div class="verdict" aria-live="polite"><div data-pane="vase" data-index="0"><ul class="trace-relations"><li class="is-match">Vase 0 is to the left of Computer 4.</li><li>Vase 0 is above and near Computer 11.</li></ul></div><div data-pane="vase" data-index="1" hidden><ul class="trace-relations"><li>Vase 1 is to the right of and near Computer 4.</li><li>Vase 1 is to the right of, in front of and far from Computer 11.</li></ul></div></div></div>
+    </article><article class="node" id="node-results" data-key="results" data-name="Benchmark results">
+      <button class="node-title" data-read="results"><span>04</span>Benchmark results<i aria-hidden="true">↗</i></button>
+      <div class="choices" role="group" aria-label="Select benchmark"><button data-choice="benchmark" data-index="0" aria-pressed="true">ScanRefer</button><button data-choice="benchmark" data-index="1" aria-pressed="false">Multi3DRefer</button></div><div data-pane="benchmark" data-index="0"><table><thead><tr><th>Method</th><th>Acc@0.25</th><th>Acc@0.5</th></tr></thead>
+          <tbody><tr class=""><th scope="row">Video-3D LLM</th><td>58.1</td><td>51.7</td></tr><tr class=""><th scope="row">Inst3D-LMM</th><td>57.8</td><td>51.6</td></tr><tr class="ours"><th scope="row">APEIRIA</th><td>58.4</td><td>51.2</td></tr><tr class="ours strong"><th scope="row">APEIRIA + modules</th><td>60.5</td><td>53.2</td></tr></tbody></table></div><div data-pane="benchmark" data-index="1" hidden><table><thead><tr><th>Method</th><th>F1@0.25</th><th>F1@0.5</th></tr></thead>
+          <tbody><tr class=""><th scope="row">Video-3D LLM</th><td>58.0</td><td>52.7</td></tr><tr class=""><th scope="row">Inst3D-LMM</th><td>58.3</td><td>53.5</td></tr><tr class="ours"><th scope="row">APEIRIA</th><td>59.2</td><td>53.8</td></tr><tr class="ours strong"><th scope="row">APEIRIA + modules</th><td>60.9</td><td>55.2</td></tr></tbody></table></div><button class="open" data-read="results">All results →</button>
+    </article><article class="node" id="node-modules" data-key="modules" data-name="Modular inference">
+      <button class="node-title" data-read="modules"><span>05</span>Modular inference<i aria-hidden="true">↗</i></button>
+      <div class="choices" role="group" aria-label="Select dataset"><button data-choice="dataset" data-index="0" aria-pressed="true">ScanRefer</button><button data-choice="dataset" data-index="1" aria-pressed="false">Multi3DRefer</button></div><div data-pane="dataset" data-index="0"><div class="bars" aria-label="Acc@0.25">
+          <div class="scale-label">Acc@0.25</div><div class="bar" title="Self plan + perception">
+              <span>Self</span><div><i style="width:40.000%"></i></div><b>58.4</b></div><div class="bar" title="Claude 4.5 Opus plan">
+              <span>Opus plan</span><div><i style="width:43.333%"></i></div><b>58.6</b></div><div class="bar" title="SegDINO3D perception">
+              <span>SegDINO3D</span><div><i style="width:73.333%"></i></div><b>60.4</b></div><div class="bar" title="Full modular enhancement">
+              <span>Both</span><div><i style="width:75.000%"></i></div><b>60.5</b></div><div class="bar" title="Oracle upper bound">
+              <span>Oracle</span><div><i style="width:88.333%"></i></div><b>61.3</b></div>
+          <div class="axis"><span>56</span><span>58</span><span>60</span><span>62</span></div></div></div><div data-pane="dataset" data-index="1" hidden><div class="bars" aria-label="F1@0.25">
+          <div class="scale-label">F1@0.25</div><div class="bar" title="Self plan + perception">
+              <span>Self</span><div><i style="width:53.333%"></i></div><b>59.2</b></div><div class="bar" title="Claude 4.5 Opus plan">
+              <span>Opus plan</span><div><i style="width:58.333%"></i></div><b>59.5</b></div><div class="bar" title="SegDINO3D perception">
+              <span>SegDINO3D</span><div><i style="width:76.667%"></i></div><b>60.6</b></div><div class="bar" title="Full modular enhancement">
+              <span>Both</span><div><i style="width:81.667%"></i></div><b>60.9</b></div><div class="bar" title="Oracle upper bound">
+              <span>Oracle</span><div><i style="width:88.333%"></i></div><b>61.3</b></div>
+          <div class="axis"><span>56</span><span>58</span><span>60</span><span>62</span></div></div></div>
+    </article>
+  </div>
+</main>
+<div class="hud">
+  <div class="route">
+    <button id="previous" aria-label="Previous section" title="Previous section (←)">←</button>
+    <select id="jump" aria-label="Go to section"><option value="all">Overview</option></select>
+    <button id="next" aria-label="Next section" title="Next section (→)">→</button>
+  </div>
+  <span id="hint">Drag to pan &nbsp;·&nbsp; Ctrl + scroll to zoom &nbsp;·&nbsp; Click to read</span>
+  <div class="scale">
+    <button id="minus" aria-label="Zoom out">−</button><button id="percent" title="Reset zoom to 100%">100%</button><button id="plus" aria-label="Zoom in">+</button>
+    <button id="fit" title="Fit canvas (0)" aria-label="Fit canvas"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12"/></svg></button>
+  </div>
+</div>
+<dialog id="reader" aria-label="Reading view">
+  <div class="reader-bar"><button id="return">← Canvas</button><span></span><button id="close" aria-label="Close reading view">×</button></div>
+  <div class="pages"><section id="read-abstract" hidden><h2>Abstract</h2><div class="prose">
+<p>
+              Current 3D spatial reasoning methods face a trade-off: neuro-symbolic
+              3D learners provide interpretable compositional programs but remain
+              tied to closed-set vocabularies, while end-to-end 3D MLLMs can handle
+              free-form language yet often reason as opaque pattern matchers.
+            </p>
+<p>
+              APEIRIA<sup><a aria-label="APEIRIA name footnote" class="footnote-ref" href="#fn-apeiria" id="fnref-apeiria">1</a></sup> bridges these paradigms by distilling verified symbolic
+              execution traces into natural language chain-of-thought. A three-stage
+              curriculum first grounds 3D object features to the LLM to teach it to see in 3D, then injects systematic program-style reasoning via CoT-SFT, and finally extends the learned patterns to open-set concepts and complex nested instructions through CoT-RL.
+            </p>
+<p class="abstract-footnote" id="fn-apeiria" tabindex="-1">
+<sup>1</sup><a aria-label="Back to APEIRIA in abstract" class="footnote-backref" href="#fnref-apeiria" lang="el">απειρια</a>, <em>Unlimited</em> in Greek.
+            </p>
+</div><div class="article-links"><a href="../assets/paper.pdf" target="_blank" rel="noopener">Paper ↗</a><a href="https://github.com/oceanflowlab/APEIRIA" target="_blank" rel="noopener">Code ↗</a><a href="https://huggingface.co/kmichiru/OpenApeiria" target="_blank" rel="noopener">Model ↗</a></div></section><section id="read-motivation" hidden><h2>Interpretable programs meet flexible 3D MLLMs.</h2><div class="choices" role="group" aria-label="Select approach"><button data-choice="approach" data-index="0" aria-pressed="false">3D MLLM</button><button data-choice="approach" data-index="1" aria-pressed="false">NS3D</button><button data-choice="approach" data-index="2" aria-pressed="true">APEIRIA</button></div><div data-pane="approach" data-index="0" hidden><img draggable="false" src="../assets/teaser-3d-mllm.webp" alt="3D multi-modal LLM block showing complex instruction and open-set concept support, but black-box reasoning."></div><div data-pane="approach" data-index="1" hidden><img draggable="false" src="../assets/teaser-ns3d.webp" alt="Neuro-symbolic methods block showing interpretable reasoning and program generalizability, but limited complex instruction and open-set concept support."></div><div data-pane="approach" data-index="2"><img draggable="false" src="../assets/teaser-apeiria.webp" alt="APEIRIA block combining neuro-symbolic interpretability with 3D multi-modal LLM flexibility through transparent 3D chain-of-thought."></div></section><section id="read-method" hidden><h2>Progressive curriculum-based reasoning distillation.</h2><p>
+              APEIRIA learns to see, think, and adapt through a simple-to-complex
+              progression that preserves the clarity of symbolic programs.
+            </p><img draggable="false" src="../assets/method.webp" alt="Method overview showing three-stage curriculum and program-to-chain-of-thought translation."><div class="stage-grid">
+<article>
+<span>Stage 1</span>
+<h3>Perception Alignment</h3>
+<p>Teach the 3D MLLM to recognize basic 3D scenes and objects by grounding categories, attributes, locations, and captions before program distillation.</p>
+</article>
+<article>
+<span>Stage 2</span>
+<h3>Symbolic Reasoning Injection</h3>
+<p>Serialize neuro-symbolic programs into CoT traces that expose plans, object IDs, locations, and step outputs.</p>
+</article>
+<article>
+<span>Stage 3</span>
+<h3>Open-Set Generalization</h3>
+<p>Use GRPO with format and soft grounding rewards to adapt reasoning to real-world language and deeper nesting.</p>
+</article>
+</div></section><section id="read-trace" hidden><h2>Reasoning trace</h2><div class="trace-detail"><div class="vase-demo"><p class="query">Find the vase to the left of the computer.</p>
+      <div class="plan" role="group" aria-label="Filtered objects in the x–y plane. Choose a vase.">
+        <button data-choice="vase" data-index="0" aria-pressed="true"
+              style="left:12.083%;top:14.510%">
+              <svg viewBox="0 0 46 45" aria-hidden="true"><path d="M14 4Q23 2 32 4L29 12C29 19 41 23 39 31Q38 37 31 41H15Q8 37 7 31C5 23 17 19 17 12Z"/>
+              <path d="M10 24Q23 30 36 24M15 7H31"/></svg><b>Vase 0</b></button><button data-choice="vase" data-index="1" aria-pressed="false"
+              style="left:87.846%;top:31.576%">
+              <svg viewBox="0 0 46 45" aria-hidden="true"><path d="M14 4Q23 2 32 4L29 12C29 19 41 23 39 31Q38 37 31 41H15Q8 37 7 31C5 23 17 19 17 12Z"/>
+              <path d="M10 24Q23 30 36 24M15 7H31"/></svg><b>Vase 1</b></button><span class="computer" style="left:28.446%;top:79.514%">
+              <svg viewBox="0 0 46 45" aria-hidden="true"><rect x="3" y="5" width="40" height="28" rx="3"/>
+              <path d="M3 27H43M23 33V40M13 40H33"/></svg><b>Computer 4</b></span><span class="computer" style="left:16.071%;top:65.961%">
+              <svg viewBox="0 0 46 45" aria-hidden="true"><rect x="3" y="5" width="40" height="28" rx="3"/>
+              <path d="M3 27H43M23 33V40M13 40H33"/></svg><b>Computer 11</b></span><span class="pick">Select a vase</span><small>x–y plane</small>
+      </div>
+      <div class="verdict" aria-live="polite"><div data-pane="vase" data-index="0"><ul class="trace-relations"><li class="is-match">Vase 0 is to the left of Computer 4.</li><li>Vase 0 is above and near Computer 11.</li></ul></div><div data-pane="vase" data-index="1" hidden><ul class="trace-relations"><li>Vase 1 is to the right of and near Computer 4.</li><li>Vase 1 is to the right of, in front of and far from Computer 11.</li></ul></div></div></div><div><p>
+              CoT-RL encourages APEIRIA to preserve a planning-then-execution
+              structure while extending beyond fixed program templates. The model
+              can filter open-vocabulary descriptors, compose multi-condition
+              relations, and summarize grounded object IDs.
+            </p><ol class="trace-steps">
+<li class="trace-step">
+<span class="trace-index">01</span>
+<div>
+<h3>Plan</h3>
+<p>Examine all objects; find vases; find computers; check which vase is to the left of a computer.</p>
+</div>
+</li>
+<li class="trace-step">
+<span class="trace-index">02</span>
+<div>
+<h3>Scene</h3>
+<p>Object 0(vase), 1(vase), 2(bottle), 3(rug), ...</p>
+</div>
+</li>
+<li class="trace-step">
+<span class="trace-index">03</span>
+<div>
+<h3>Filter</h3>
+<div aria-label="Filtered objects" class="trace-objects">
+<span><b>Vase 0</b> (1.15, 6.09, 1.33)</span>
+<span><b>Vase 1</b> (6.66, 5.41, 0.29)</span>
+<span><b>Computer 4</b> (2.34, 3.50, 0.75)</span>
+<span><b>Computer 11</b> (1.44, 4.04, 3.10)</span>
+</div>
+</div>
+</li>
+<li class="trace-step">
+<span class="trace-index">04</span>
+<div>
+<h3>Relate</h3>
+<ul class="trace-relations">
+<li class="is-match">Vase 0 is to the left of Computer 4.</li>
+<li>Vase 0 is above and near Computer 11.</li>
+<li>Vase 1 is to the right of and near Computer 4.</li>
+<li>Vase 1 is to the right of, in front of and far from Computer 11.</li>
+</ul>
+</div>
+</li>
+<li class="trace-step trace-answer">
+<span class="trace-index">05</span>
+<div>
+<h3>Answer</h3>
+<p>Object 0: position (1.15, 6.09, 1.33), size 0.86 x 0.99 x 1.79.</p>
+</div>
+</li>
+</ol></div></div></section><section id="read-results" hidden><h2>ScanRefer and Multi3DRefer</h2><p>
+              APEIRIA improves over prior neuro-symbolic methods and competitive
+              3D MLLMs on ScanRefer and Multi3DRefer, with modular enhancement
+              pushing performance further.
+            </p><div aria-label="3D spatial reasoning comparison table" class="table-wrap" role="region" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Output</th>
+<th>ScanRefer<br/>Acc@0.25</th>
+<th>ScanRefer<br/>Acc@0.5</th>
+<th>Multi3DRefer<br/>F1@0.25</th>
+<th>Multi3DRefer<br/>F1@0.5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Video-3D LLM</td>
+<td>Head</td>
+<td>58.1</td>
+<td>51.7</td>
+<td>58.0</td>
+<td>52.7</td>
+</tr>
+<tr>
+<td>Inst3D-LMM</td>
+<td>Text</td>
+<td>57.8</td>
+<td>51.6</td>
+<td>58.3</td>
+<td>53.5</td>
+</tr>
+<tr class="ours">
+<td>APEIRIA</td>
+<td>Text</td>
+<td>58.4</td>
+<td>51.2</td>
+<td>59.2</td>
+<td>53.8</td>
+</tr>
+<tr class="ours strong">
+<td>APEIRIA + modular enhancement</td>
+<td>Text</td>
+<td>60.5</td>
+<td>53.2</td>
+<td>60.9</td>
+<td>55.2</td>
+</tr>
+</tbody>
+</table>
+</div><div class="compact-table"><div class="choices" role="group" aria-label="Select benchmark"><button data-choice="benchmark" data-index="0" aria-pressed="true">ScanRefer</button><button data-choice="benchmark" data-index="1" aria-pressed="false">Multi3DRefer</button></div><div data-pane="benchmark" data-index="0"><table><thead><tr><th>Method</th><th>Acc@0.25</th><th>Acc@0.5</th></tr></thead>
+          <tbody><tr class=""><th scope="row">Video-3D LLM<small>Output · Head</small></th><td>58.1</td><td>51.7</td></tr><tr class=""><th scope="row">Inst3D-LMM<small>Output · Text</small></th><td>57.8</td><td>51.6</td></tr><tr class="ours"><th scope="row">APEIRIA<small>Output · Text</small></th><td>58.4</td><td>51.2</td></tr><tr class="ours strong"><th scope="row">APEIRIA + modular enhancement<small>Output · Text</small></th><td>60.5</td><td>53.2</td></tr></tbody></table></div><div data-pane="benchmark" data-index="1" hidden><table><thead><tr><th>Method</th><th>F1@0.25</th><th>F1@0.5</th></tr></thead>
+          <tbody><tr class=""><th scope="row">Video-3D LLM<small>Output · Head</small></th><td>58.0</td><td>52.7</td></tr><tr class=""><th scope="row">Inst3D-LMM<small>Output · Text</small></th><td>58.3</td><td>53.5</td></tr><tr class="ours"><th scope="row">APEIRIA<small>Output · Text</small></th><td>59.2</td><td>53.8</td></tr><tr class="ours strong"><th scope="row">APEIRIA + modular enhancement<small>Output · Text</small></th><td>60.9</td><td>55.2</td></tr></tbody></table></div></div></section><section id="read-modules" hidden><h2>Modular inference</h2><p class="modular-copy">
+              As APEIRIA keeps planning and execution decoupled, the same
+              reasoning scaffold can accept a stronger planner or a stronger scene
+              parser at inference time. Claude Opus plans help slightly, while better perception from SegDINO3D drives the larger gains, suggesting the current bottleneck is mostly visual rather than planning.
+            </p><div class="detail-chart"><div class="choices" role="group" aria-label="Select dataset"><button data-choice="dataset" data-index="0" aria-pressed="true">ScanRefer</button><button data-choice="dataset" data-index="1" aria-pressed="false">Multi3DRefer</button></div><div data-pane="dataset" data-index="0"><div class="bars" aria-label="Acc@0.25">
+          <div class="scale-label">Acc@0.25</div><div class="bar" title="Self plan + perception">
+              <span>Self</span><div><i style="width:40.000%"></i></div><b>58.4</b></div><div class="bar" title="Claude 4.5 Opus plan">
+              <span>Opus plan</span><div><i style="width:43.333%"></i></div><b>58.6</b></div><div class="bar" title="SegDINO3D perception">
+              <span>SegDINO3D</span><div><i style="width:73.333%"></i></div><b>60.4</b></div><div class="bar" title="Full modular enhancement">
+              <span>Both</span><div><i style="width:75.000%"></i></div><b>60.5</b></div><div class="bar" title="Oracle upper bound">
+              <span>Oracle</span><div><i style="width:88.333%"></i></div><b>61.3</b></div>
+          <div class="axis"><span>56</span><span>58</span><span>60</span><span>62</span></div></div></div><div data-pane="dataset" data-index="1" hidden><div class="bars" aria-label="F1@0.25">
+          <div class="scale-label">F1@0.25</div><div class="bar" title="Self plan + perception">
+              <span>Self</span><div><i style="width:53.333%"></i></div><b>59.2</b></div><div class="bar" title="Claude 4.5 Opus plan">
+              <span>Opus plan</span><div><i style="width:58.333%"></i></div><b>59.5</b></div><div class="bar" title="SegDINO3D perception">
+              <span>SegDINO3D</span><div><i style="width:76.667%"></i></div><b>60.6</b></div><div class="bar" title="Full modular enhancement">
+              <span>Both</span><div><i style="width:81.667%"></i></div><b>60.9</b></div><div class="bar" title="Oracle upper bound">
+              <span>Oracle</span><div><i style="width:88.333%"></i></div><b>61.3</b></div>
+          <div class="axis"><span>56</span><span>58</span><span>60</span><span>62</span></div></div></div><table class="module-chart-fallback">
+<thead>
+<tr>
+<th>Source</th>
+<th>ScanRefer</th>
+<th>Multi3DRefer</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Self plan + perception</td><td>58.4</td><td>59.2</td></tr>
+<tr><td>Claude 4.5 Opus plan</td><td>58.6</td><td>59.5</td></tr>
+<tr><td>SegDINO3D perception</td><td>60.4</td><td>60.6</td></tr>
+<tr><td>Full modular enhancement</td><td>60.5</td><td>60.9</td></tr>
+<tr class="oracle-row"><td>Oracle upper bound</td><td>61.3</td><td>61.3</td></tr>
+</tbody>
+</table></div></section><section id="read-bibtex" hidden><h2>BibTeX</h2><div class="bib-card">
+<button class="copy-button" data-copy="#bibtex-code" type="button">Copy</button>
+<pre id="bibtex-code"><code>@inproceedings{mo2026,
+  title={Distilling Neuro-Symbolic Programs into 3D Multi-modal LLMs},
+  author={Mo, Wentao and Liu, Yang},
+  % booktitle={International Conference on Machine Learning},
+  year={2026}
+}</code></pre>
+</div></section></div>
+  <footer><button id="prev-page"></button><button id="next-page"></button></footer>
+</dialog>
+<dialog id="lightbox" aria-label="Enlarged illustration"><button aria-label="Close illustration">×</button><img alt=""></dialog>
+<noscript><a href="../">Read the project page</a></noscript>
+<script src="../script.js"></script>
+<script src="canvas.js"></script>
+</body></html>
